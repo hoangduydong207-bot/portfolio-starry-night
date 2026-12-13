@@ -32,7 +32,7 @@ section{position:relative;z-index:2;padding:clamp(72px,10vw,120px) 0}
 .pic{position:relative;overflow:hidden;background:var(--blue2);border:2.5px solid var(--ink);border-radius:12px}.pic img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.pic.ok img{opacity:1}.pic.ok .ph{display:none}
 .ph{position:absolute;inset:0;display:grid;place-items:end start;padding:12px;font:400 15px var(--hand);color:var(--ink);background:radial-gradient(circle at var(--x,30%) var(--y,28%),#fff 0 3%,var(--sun) 3.5% 7%,var(--ink) 7.3% 7.9%,transparent 8.2%),repeating-radial-gradient(circle at var(--x,30%) var(--y,28%),#dbe6ff 0 9px,#9fb6ef 9px 10.5px,#eef3ff 10.5px 17px,#bcd0fb 17px 23px,#9fb6ef 23px 24.5px)}
 .ph span{background:var(--cream);border:2px solid var(--ink);padding:2px 10px;border-radius:10px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.loader{display:none}}
 </style>
 </head>
 <body>
@@ -419,7 +419,7 @@ footer{position:relative;z-index:2;text-align:center;padding:0 16px 100px;font:4
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const BASE='https://hoangduydong-portfolio.vercel.app/';
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce=false; // hiệu ứng luôn bật, kể cả khi máy tắt Animation effects
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const CDN='https://cdnlms.vnu.edu.vn/dhqg.file.api/uploads/lms/document/26040508/';
 
@@ -433,6 +433,7 @@ function loadPics(root){
   });
 }
 loadPics(document);
+setTimeout(()=>{const l=document.querySelector('.loader');if(l)l.remove();},2200);
 
 // Tên: tách chữ để bật từng chữ cái
 if(!reduce){
