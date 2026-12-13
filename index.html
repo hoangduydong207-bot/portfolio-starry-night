@@ -499,7 +499,7 @@ $('#index').innerHTML=P.map((p,i)=>`<a href="#p${i+1}"><b>${i+1}</b>${p.t}</a>`)
 $('#links').innerHTML=P.map((p,i)=>`<li><a href="#p${i+1}">${p.t}</a></li>`).join('');
 $('#grid').innerHTML=P.map((p,i)=>`
  <article class="card sk rv" data-rv="${i%2?'right':'left'}" id="p${i+1}">
-  <div class="canvas" style="--x:${p.x};--y:${p.y};--a:${p.a};--b:${p.b}"><span class="swl"></span><span class="num">${p.n}</span><span class="stamp">ĐÃ<br>NỘP</span></div>
+  <div class="canvas" style="--x:${p.x};--y:${p.y};--a:${p.a};--b:${p.b}"><span class="swl"></span><span class="num">${i+1}</span><span class="stamp">ĐÃ<br>NỘP</span></div>
   <div class="cbody">
    <p class="ch">${p.ch} · ${p.m}</p>
    <h3>${p.t}</h3>
